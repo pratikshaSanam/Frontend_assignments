@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOGO Offer</title>
+  <link rel="stylesheet" href="assignment.css">
+
+</head>
+<body>
+
+  <div class="bogo-container">
+    <h2><span>! It’s BOGO</span></h2>
+
+    <!-- 1 Unit -->
+    <div class="option " data-price="10">
+      <div class="option-header">
+        <label>
+          <input class="inputbold" type="radio" name="unit" checked>
+          1 Unit  <span class="discount-tag">10% Off</span></br>
+          <span class="pricestd">Standerd Price</span>
+        </label>
+        <span>$10.00 USD <br><del >$24.00 USD</del></span>
+      </div>
+
+      <div class="unit-details">
+        <label>#1 Size:
+          <select><option>S</option><option>M</option><option>L</option></select>
+        </label>
+        <label>Colour:
+          <select><option>Black</option><option>Red</option><option>Blue</option></select>
+        </label><br><br>
+        <label>#2 Size:
+          <select><option>S</option><option>M</option><option>L</option></select>
+        </label>
+        <label>Colour:
+          <select><option>Colour</option><option>Red</option><option>Green</option></select>
+        </label>
+      </div>
+    </div>
+
+    <!-- 2 Unit -->
+    <div class="option active" data-price="18">
+      <div class="most-popular">MOST POPULAR</div>
+      <div class="option-header">
+        <label>
+          <input type="radio" name="unit">
+          2 Unit <span class="discount-tag">20% Off</span>
+        </label>
+        <span>$18.00 USD <br><del >$24.00 USD</del></span>
+      
+      </div>
+
+      <div class="unit-details">
+        <label>#1 Size:
+          <select><option>S</option><option>M</option><option>L</option></select>
+        </label>
+        <label>Colour:
+          <select><option>Black</option><option>Red</option><option>Blue</option></select>
+        </label><br><br>
+        <label>#2 Size:
+          <select><option>S</option><option>M</option><option>L</option></select>
+        </label>
+        <label>Colour:
+          <select><option>Colour</option><option>Red</option><option>Green</option></select>
+        </label>
+      </div>
+    </div>
+
+    <!-- 3 Unit -->
+    <div class="option" data-price="24">
+      <div class="option-header">
+        <label>
+          <input type="radio" name="unit">
+          3 Unit <span class="discount-tag">30% Off</span>
+        </label>
+        <span>$24.00 USD <br><del >$24.00 USD</del></span>
+      </div>
+
+      <div class="unit-details">
+        <label>#1 Size:
+          <select><option>S</option><option>M</option><option>L</option></select>
+        </label>
+        <label>Colour:
+          <select><option>Black</option><option>Red</option><option>Blue</option></select>
+        </label><br><br>
+        <label>#2 Size:
+          <select><option>S</option><option>M</option><option>L</option></select>
+        </label>
+        <label>Colour:
+          <select><option>Colour</option><option>Red</option><option>Green</option></select>
+        </label><br><br>
+      
+      </div>
+    </div>
+    <div class="total"> <span style="margin-right: 135px; color: #d94e7a;">Free Delivery</span>   Total: $10.00 USD</div>
+    <button class="add-to-cart">+ Add to Cart</button>
+    
+  </div>
+ 
+  
+
+  <script>
+    const options = document.querySelectorAll('.option');
+    const radios = document.querySelectorAll('input[name="unit"]');
+    const total = document.querySelector('.total');
+
+    radios.forEach((radio, index) => {
+      radio.addEventListener('change', () => {
+        options.forEach(opt => opt.classList.remove('active'));
+        options[index].classList.add('active');
+        const price = options[index].getAttribute('data-price');
+        total.textContent = `Total: $${price}.00 USD`;
+      });
+    });
+  </script>
+</body>
+</html>
